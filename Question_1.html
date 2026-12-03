@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireless Mouse | Product Details</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f3f6fa;
+    color: #172033;
+    padding: 45px 20px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.heading p {
+    color: #788397;
+}
+
+.product {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.08);
+}
+
+.image-section {
+    background: #edf2f8;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-image {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    border-radius: 12px;
+    mix-blend-mode: multiply;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.gallery img {
+    width: 75px;
+    height: 65px;
+    object-fit: cover;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.gallery img.active {
+    border-color: #16834e;
+}
+
+.details {
+    padding: 40px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #e4f8eb;
+    color: #16834e;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.details h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #788397;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.price {
+    color: #16834e;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.price small {
+    font-size: 13px;
+    color: #929cac;
+    font-weight: normal;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.features {
+    list-style: none;
+    margin-bottom: 25px;
+}
+
+.features li {
+    padding: 8px 0;
+    color: #596579;
+    font-size: 14px;
+}
+
+.features li::before {
+    content: "✓";
+    color: #16834e;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.category {
+    color: #788397;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.category strong {
+    color: #172033;
+}
+
+.quantity-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.quantity {
+    width: 110px;
+    padding: 12px;
+    border: 1px solid #dce3ec;
+    border-radius: 9px;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: #16834e;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #10673c;
+    transform: translateY(-2px);
+}
+
+#result {
+    display: none;
+    padding: 17px;
+    background: #e5f8ec;
+    color: #16834e;
+    border-radius: 10px;
+    margin-top: 18px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+@media(max-width: 700px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .product {
+        grid-template-columns: 1fr;
+    }
+
+    .image-section {
+        padding: 20px;
+    }
+
+    .main-image {
+        height: 260px;
+    }
+
+    .details {
+        padding: 27px;
+    }
+
+    .heading h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heading">
+    <h1>Product Information</h1>
+    <p>Discover quality products at the best prices</p>
+</div>
+
+<div class="product">
+
+    <div class="image-section">
+
+        <img
+            id="mainImage"
+            class="main-image"
+            src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=900"
+            alt="Wireless Computer Mouse"
+        >
+
+        <div class="gallery">
+
+            <img class="active"
+                src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=300"
+                onclick="changeImage(this)"
+                alt="Mouse view 1">
+
+            <img
+                src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=300"
+                onclick="changeImage(this)"
+                alt="Mouse view 2">
+
+            <img
+                src="https://images.unsplash.com/photo-1613141411244-0e4ac259d217?w=300"
+                onclick="changeImage(this)"
+                alt="Mouse view 3">
+
+        </div>
+
+    </div>
+
+    <div class="details">
+
+        <span class="tag">IN STOCK</span>
+
+        <h2>Wireless Mouse</h2>
+
+        <p class="description">
+            Experience smooth and comfortable computer navigation
+            with this stylish wireless mouse. Perfect for work,
+            study and everyday entertainment.
+        </p>
+
+        <div class="price">
+            ₹800 <small>/ piece</small>
+        </div>
+
+        <h3>Product Features</h3>
+
+        <ul class="features">
+            <li>Wireless connectivity</li>
+            <li>Comfortable ergonomic design</li>
+            <li>Long battery life</li>
+            <li>Smooth and accurate tracking</li>
+        </ul>
+
+        <p class="category">
+            Category: <strong>Computer Accessories</strong>
+        </p>
+
+        <label class="quantity-label" for="quantity">
+            Select Quantity
+        </label>
+
+        <input
+            type="number"
+            id="quantity"
+            class="quantity"
+            value="1"
+            min="1"
+            step="1"
+        >
+
+        <button onclick="calculatePrice()">
+            Calculate Total Price →
+        </button>
+
+        <p id="result"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+function changeImage(element) {
+    document.getElementById("mainImage").src =
+        element.src.replace("w=300", "w=900");
+
+    document.querySelectorAll(".gallery img")
+        .forEach(img => img.classList.remove("active"));
+
+    element.classList.add("active");
+}
+
+function calculatePrice() {
+
+    const quantity = Number(
+        document.getElementById("quantity").value
+    );
+
+    const result = document.getElementById("result");
+
+    if (!Number.isSafeInteger(quantity) || quantity < 1) {
+        result.style.display = "block";
+        result.style.background = "#fff0f0";
+        result.style.color = "#d32f2f";
+        result.textContent = "Please enter a valid quantity.";
+        return;
+    }
+
+    const total = 800 * quantity;
+
+    result.style.display = "block";
+    result.style.background = "#e5f8ec";
+    result.style.color = "#16834e";
+
+    result.textContent =
+        "Total Price: ₹" + total.toLocaleString("en-IN");
+}
+
+</script>
+
+</body>
+</html>
